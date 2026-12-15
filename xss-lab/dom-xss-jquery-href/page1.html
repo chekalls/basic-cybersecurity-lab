@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 1 — Lab DOM XSS jQuery href</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>Page 1</h1>
+
+        <!-- Le lien de retour a une valeur par défaut sûre. -->
+        <!-- Le script va la remplacer par le paramètre returnPath de l'URL. -->
+        <p><a id="return-link" href="index.html">Retour</a></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

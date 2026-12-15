@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab XSS réfléchi</title>
+</head>
+
+<body>
+    <main>
+        <h1>Lab XSS réfléchi</h1>
+        <p>Recherchez un mot. Le résultat est construit à partir du paramètre <code>search</code> de l'URL.</p>
+
+        <div id="search-section">
+            <!-- method="get" : le formulaire envoie la recherche dans l'URL (?search=...) -->
+            <form action="" method="get">
+                <input type="text" name="search" id="searchbar" placeholder="Rechercher...">
+                <button type="submit" id="search-button">Rechercher</button>
+            </form>
+        </div>
+
+        <div id="search-result">
+            <span id="result-text"></span>
+        </div>
+    </main>
+
+    <script>
+        // Lecture du paramètre "search" dans l'URL : window.location.search
+        const params = new URLSearchParams(window.location.search);
+        const searchTerm = params.get("search") || "";
+
+        // On remplit le champ avec la recherche (propriété value : texte, pas du HTML)
+        document.getElementById("searchbar").value = searchTerm;
+
+        // VULNÉRABILITÉ : la valeur de l'URL est insérée comme du HTML avec innerHTML.
+        // Le navigateur interprète donc les balises contenues dans "search".
+        const resultText = document.getElementById("result-text");
+        if (searchTerm) {
+            resultText.innerHTML = `Vous avez recherché : ${searchTerm}`;
+        }
+    </script>
+</body>
+
+</html>

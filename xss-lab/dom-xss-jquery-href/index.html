@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab DOM XSS — jQuery href</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>Page d'accueil</h1>
+        <p>Choisissez un lien de retour pour la page 1.</p>
+
+        <!-- Cas normal : retour vers une page du site -->
+        <p><a href="page1.html?returnPath=index.html">Page 1 — retour normal</a></p>
+
+        <!-- Cas de démonstration : le paramètre returnPath contient un lien javascript: -->
+        <p><a href="page1.html?returnPath=javascript:alert('sdsd')">Page 1 — lien piégé (démo)</a></p>
+    </main>
+</body>
+
+</html>
